@@ -31,6 +31,9 @@
 
       <nav class="host-nav" aria-label="Mängujuhi valikud">
         <span id="progress-tag" class="nav-stat">0/30</span>
+        <button type="button" id="btn-active-set" class="nav-link" title="Vaheta küsimustekomplekti">
+          1. Pühadeõhtu
+        </button>
         <button type="button" id="btn-toggle-sound" class="nav-link" aria-pressed="true">
           Heli: <span class="sound-state-label">sees</span>
         </button>
@@ -56,6 +59,13 @@
     <div class="dialog">
       <div class="dialog-head">
         <h2 id="setup-title">Mängu seaded</h2>
+      </div>
+
+      <div class="field-block">
+        <div class="field-block-head">
+          <span>Küsimuste komplekt</span>
+        </div>
+        <div id="setup-sets-grid" class="sets-grid" role="radiogroup" aria-label="Küsimuste komplekt"></div>
       </div>
 
       <div class="field-block">
@@ -162,7 +172,10 @@
   <div id="editor-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="editor-title" hidden>
     <div class="dialog dialog--wide">
       <div class="dialog-head dialog-head--split">
-        <h2 id="editor-title">Küsimused</h2>
+        <div class="editor-head-left">
+          <h2 id="editor-title">Küsimused</h2>
+          <select id="editor-set-select" class="input-field editor-set-select" aria-label="Vali muudetav komplekt"></select>
+        </div>
         <button type="button" id="btn-editor-close" class="text-action">Sulge</button>
       </div>
 

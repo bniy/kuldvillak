@@ -6,6 +6,7 @@
 
   const STORAGE_KEY_STATE = "joulukuldvillak_state_v1";
   const STORAGE_KEY_CUSTOM_DATA = "joulukuldvillak_custom_questions_v1";
+  const STORAGE_KEY_CUSTOM_SETS = "joulukuldvillak_custom_sets_v2";
 
   const DEFAULT_TEAM_NAMES = [
     "Päkapikud",
@@ -81,10 +82,53 @@
   };
 
   // =========================================================================
-  // Olek
+  // Olek & Küsimustekomplektid
   // =========================================================================
-  let gameData = loadGameData();
+  function cloneDeep(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function getBaseSets() {
+    if (Array.isArray(window.QUESTION_SETS) && window.QUESTION_SETS.length > 0) {
+      return cloneDeep(window.QUESTION_SETS);
+    }
+    return [
+      Object.assign(
+        { id: "komplekt-1", name: "1. Pühadeõhtu", difficulty: "Mõõdukas", description: "" },
+        cloneDeep(window.DEFAULT_GAME_DATA)
+      )
+    ];
+  }
+
+  function loadQuestionSets() {
+    const base = getBaseSets();
+    try {
+      const savedRaw = localStorage.getItem(STORAGE_KEY_CUSTOM_SETS);
+      if (savedRaw) {
+        const savedMap = JSON.parse(savedRaw);
+        if (savedMap && typeof savedMap === "object") {
+          return base.map((s) => {
+            const custom = savedMap[s.id];
+            if (custom && Array.isArray(custom.categories) && custom.finalJeopardy) {
+              return Object.assign({}, s, custom);
+            }
+            return s;
+          });
+        }
+      }
+    } catch (_) {}
+    return base;
+  }
+
+  let questionSets = loadQuestionSets();
+
+  function getQuestionSetById(setId) {
+    return questionSets.find((s) => s.id === setId) || questionSets[0];
+  }
+
+  let gameData = questionSets[0];
   let state = loadOrCreateDefaultState();
+  syncActiveGameData();
 
   let activeQuestion = null;
   let timerInterval = null;
@@ -92,24 +136,13 @@
   let timerRunning = false;
 
   let finalStage = null;
-  let editorDraft = null;
+  let editorSetsDraft = null;
+  let editorSetId = null;
   let editorSelectedTab = 0;
 
-  function cloneDeep(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function loadGameData() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_CUSTOM_DATA);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0 && parsed.finalJeopardy) {
-          return parsed;
-        }
-      }
-    } catch (_) {}
-    return cloneDeep(window.DEFAULT_GAME_DATA);
+  function syncActiveGameData() {
+    gameData = getQuestionSetById(state.questionSetId);
+    state.questionSetId = gameData.id;
   }
 
   function pickDailyDoubles(catCount, rowCount) {
@@ -126,17 +159,19 @@
   }
 
   function createFreshState(options = {}) {
+    const chosenSet = getQuestionSetById(options.questionSetId || questionSets[0].id);
     const teamNames = options.teamNames || ["Päkapikud", "Piparkoogid", "Põhjapõdrad"];
     const enableDailyDouble = options.enableDailyDouble !== undefined ? options.enableDailyDouble : true;
     const enableTimer = options.enableTimer !== undefined ? options.enableTimer : true;
     const timerSeconds = options.timerSeconds || 30;
     const enableSound = options.enableSound !== undefined ? options.enableSound : true;
 
-    const catCount = gameData.categories.length;
-    const rowCount = gameData.categories[0]?.questions.length || 5;
+    const catCount = chosenSet.categories.length;
+    const rowCount = chosenSet.categories[0]?.questions.length || 5;
 
     return {
       started: Boolean(options.started),
+      questionSetId: chosenSet.id,
       teams: teamNames.map((name, idx) => ({
         id: `team-${idx + 1}`,
         name: name.trim() || `Võistkond ${idx + 1}`,
@@ -160,6 +195,9 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.teams) && parsed.teams.length >= 1 && parsed.settings) {
+          if (!parsed.questionSetId) {
+            parsed.questionSetId = questionSets[0].id;
+          }
           return parsed;
         }
       }
@@ -182,12 +220,14 @@
     els.boardGrid = document.getElementById("board-grid");
     els.teamsTrack = document.getElementById("teams-track");
     els.progressTag = document.getElementById("progress-tag");
+    els.activeSetBtn = document.getElementById("btn-active-set");
     els.soundToggleBtn = document.getElementById("btn-toggle-sound");
     els.openFinalBtn = document.getElementById("btn-open-final");
     els.openSetupBtn = document.getElementById("btn-open-setup");
     els.openEditorBtn = document.getElementById("btn-open-editor");
 
     els.setupModal = document.getElementById("setup-modal");
+    els.setupSetsGrid = document.getElementById("setup-sets-grid");
     els.setupTeamsGrid = document.getElementById("setup-teams-grid");
     els.addTeamBtn = document.getElementById("btn-add-team");
     els.optDailyDouble = document.getElementById("opt-daily-double");
@@ -226,6 +266,7 @@
     els.finalBody = document.getElementById("final-modal-body");
 
     els.editorModal = document.getElementById("editor-modal");
+    els.editorSetSelect = document.getElementById("editor-set-select");
     els.editorTabs = document.getElementById("editor-tabs");
     els.editorContent = document.getElementById("editor-content");
     els.editorSaveBtn = document.getElementById("btn-editor-save");
@@ -249,6 +290,9 @@
     const used = getUsedTilesCount();
     const total = getTotalTilesCount();
     els.progressTag.textContent = `${used}/${total}`;
+    if (els.activeSetBtn) {
+      els.activeSetBtn.textContent = gameData.name || "1. Pühadeõhtu";
+    }
 
     SoundFX.enabled = Boolean(state.settings.enableSound);
     els.soundToggleBtn.setAttribute("aria-pressed", String(SoundFX.enabled));
@@ -915,29 +959,84 @@
 
       container.querySelector("#btn-podium-new-game").addEventListener("click", () => {
         els.finalModal.hidden = true;
-        openSetupModal(true);
+        openSetupModal(false, true);
       });
     }
   }
 
   // =========================================================================
-  // Seaded
+  // Seaded & komplekti valik
   // =========================================================================
   let setupTeamDrafts = [];
+  let setupSetIdDraft = null;
+  let setupForceNew = false;
 
-  function openSetupModal(forceNew = false) {
+  function openSetupModal(forceNew = false, suggestNextSet = false) {
+    setupForceNew = forceNew;
     setupTeamDrafts = state.teams.map((t) => t.name);
     if (setupTeamDrafts.length === 0) {
       setupTeamDrafts = ["Päkapikud", "Piparkoogid", "Põhjapõdrad"];
+    }
+
+    if (suggestNextSet && questionSets.length > 1) {
+      const curIdx = questionSets.findIndex((s) => s.id === state.questionSetId);
+      const nextIdx = (curIdx + 1) % questionSets.length;
+      setupSetIdDraft = questionSets[nextIdx].id;
+    } else {
+      setupSetIdDraft = state.questionSetId || questionSets[0].id;
     }
 
     els.optDailyDouble.checked = Boolean(state.settings.enableDailyDouble);
     els.optTimer.checked = Boolean(state.settings.enableTimer);
     els.optSound.checked = Boolean(state.settings.enableSound);
 
-    els.resumeGameBtn.hidden = !state.started || forceNew;
+    renderSetupSets();
     renderSetupTeams();
+    updateSetupFooterButtons();
     els.setupModal.hidden = false;
+  }
+
+  function updateSetupFooterButtons() {
+    if (!state.started) {
+      els.resumeGameBtn.hidden = true;
+      return;
+    }
+    const isDifferentSet = setupSetIdDraft !== state.questionSetId;
+    if (setupForceNew && !isDifferentSet) {
+      els.resumeGameBtn.hidden = true;
+      return;
+    }
+    els.resumeGameBtn.hidden = false;
+    els.resumeGameBtn.textContent = isDifferentSet
+      ? "Vaheta komplekti (säilita punktid)"
+      : "Jätka praegust";
+  }
+
+  function renderSetupSets() {
+    if (!els.setupSetsGrid) return;
+    els.setupSetsGrid.innerHTML = "";
+    questionSets.forEach((setObj) => {
+      const isSelected = setObj.id === setupSetIdDraft;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `set-card${isSelected ? " is-selected" : ""}`;
+      card.setAttribute("role", "radio");
+      card.setAttribute("aria-checked", String(isSelected));
+      card.id = `select-set-${setObj.id}`;
+      card.innerHTML = `
+        <div class="set-card-head">
+          <span class="set-card-name">${escapeHtml(setObj.name)}</span>
+          <span class="set-card-diff">${escapeHtml(setObj.difficulty || "")}</span>
+        </div>
+        <div class="set-card-desc">${escapeHtml(setObj.description || "")}</div>
+      `;
+      card.addEventListener("click", () => {
+        setupSetIdDraft = setObj.id;
+        renderSetupSets();
+        updateSetupFooterButtons();
+      });
+      els.setupSetsGrid.appendChild(card);
+    });
   }
 
   function renderSetupTeams() {
@@ -982,11 +1081,13 @@
     );
     state = createFreshState({
       started: true,
+      questionSetId: setupSetIdDraft || questionSets[0].id,
       teamNames: cleanNames,
       enableDailyDouble: els.optDailyDouble.checked,
       enableTimer: els.optTimer.checked,
       enableSound: els.optSound.checked
     });
+    syncActiveGameData();
     saveState();
     els.setupModal.hidden = true;
     SoundFX.init();
@@ -994,20 +1095,39 @@
   }
 
   // =========================================================================
-  // Küsimuste redaktor
+  // Küsimuste redaktor (kõik komplektid)
   // =========================================================================
+  function getActiveEditorSetDraft() {
+    if (!editorSetsDraft) return null;
+    return editorSetsDraft.find((s) => s.id === editorSetId) || editorSetsDraft[0];
+  }
+
   function openEditorModal() {
-    editorDraft = cloneDeep(gameData);
+    editorSetsDraft = cloneDeep(questionSets);
+    editorSetId = state.questionSetId || editorSetsDraft[0].id;
     editorSelectedTab = 0;
+
+    if (els.editorSetSelect) {
+      els.editorSetSelect.innerHTML = "";
+      editorSetsDraft.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.name} (${s.difficulty || "Komplekt"})`;
+        opt.selected = s.id === editorSetId;
+        els.editorSetSelect.appendChild(opt);
+      });
+    }
+
     renderEditorModal();
     els.editorModal.hidden = false;
   }
 
   function renderEditorModal() {
-    if (!editorDraft) return;
+    const currentSet = getActiveEditorSetDraft();
+    if (!currentSet) return;
     els.editorTabs.innerHTML = "";
 
-    editorDraft.categories.forEach((cat, idx) => {
+    currentSet.categories.forEach((cat, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `editor-tab-btn${editorSelectedTab === idx ? " is-selected" : ""}`;
@@ -1032,7 +1152,7 @@
     els.editorContent.innerHTML = "";
 
     if (editorSelectedTab === "final") {
-      const fj = editorDraft.finalJeopardy;
+      const fj = currentSet.finalJeopardy;
       const box = document.createElement("div");
       box.className = "editor-row";
       box.innerHTML = `
@@ -1059,7 +1179,7 @@
       box.querySelector("#ed-fj-note").addEventListener("input", (e) => (fj.note = e.target.value));
       els.editorContent.appendChild(box);
     } else {
-      const cat = editorDraft.categories[editorSelectedTab];
+      const cat = currentSet.categories[editorSelectedTab];
       if (!cat) return;
 
       const catHeader = document.createElement("div");
@@ -1104,19 +1224,26 @@
   }
 
   function saveEditorChanges() {
-    if (!editorDraft) return;
-    gameData = cloneDeep(editorDraft);
+    if (!editorSetsDraft) return;
+    questionSets = cloneDeep(editorSetsDraft);
+    const mapToSave = {};
+    questionSets.forEach((s) => {
+      mapToSave[s.id] = s;
+    });
     try {
-      localStorage.setItem(STORAGE_KEY_CUSTOM_DATA, JSON.stringify(gameData));
+      localStorage.setItem(STORAGE_KEY_CUSTOM_SETS, JSON.stringify(mapToSave));
     } catch (_) {}
+    syncActiveGameData();
     els.editorModal.hidden = true;
     renderAll();
   }
 
   function exportQuestionsJsFile() {
-    const dataToExport = editorDraft || gameData;
+    const setsToExport = editorSetsDraft || questionSets;
     const content =
-      "window.DEFAULT_GAME_DATA = " + JSON.stringify(dataToExport, null, 2) + ";\n";
+      "window.QUESTION_SETS = " +
+      JSON.stringify(setsToExport, null, 2) +
+      ";\n\nwindow.DEFAULT_GAME_DATA = window.QUESTION_SETS[0];\n";
     const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1129,10 +1256,12 @@
   }
 
   function resetQuestionsToDefault() {
-    if (!window.confirm("Taasta algsed jõuluküsimused?")) return;
+    if (!window.confirm("Taasta kõigi komplektide algsed jõuluküsimused?")) return;
+    localStorage.removeItem(STORAGE_KEY_CUSTOM_SETS);
     localStorage.removeItem(STORAGE_KEY_CUSTOM_DATA);
-    gameData = cloneDeep(window.DEFAULT_GAME_DATA);
-    editorDraft = cloneDeep(gameData);
+    questionSets = getBaseSets();
+    editorSetsDraft = cloneDeep(questionSets);
+    syncActiveGameData();
     renderEditorModal();
     renderAll();
   }
@@ -1161,9 +1290,20 @@
       renderTopControls();
     });
 
+    if (els.activeSetBtn) {
+      els.activeSetBtn.addEventListener("click", () => openSetupModal(false));
+    }
     els.openSetupBtn.addEventListener("click", () => openSetupModal(false));
     els.openFinalBtn.addEventListener("click", () => openFinalJeopardy());
     els.openEditorBtn.addEventListener("click", () => openEditorModal());
+
+    if (els.editorSetSelect) {
+      els.editorSetSelect.addEventListener("change", (e) => {
+        editorSetId = e.target.value;
+        editorSelectedTab = 0;
+        renderEditorModal();
+      });
+    }
 
     els.addTeamBtn.addEventListener("click", () => {
       if (setupTeamDrafts.length >= 6) return;
@@ -1175,13 +1315,20 @@
     });
 
     els.startGameBtn.addEventListener("click", () => {
-      if (state.started && getUsedTilesCount() > 0) {
-        if (!window.confirm("Nullida punktid ja alustada uut mängu?")) return;
+      if (state.started && (getUsedTilesCount() > 0 || state.teams.some((t) => t.score !== 0))) {
+        if (!window.confirm("Nullida punktid ja alustada uut mängu valitud komplektiga?")) return;
       }
       startNewGameFromSetup();
     });
 
     els.resumeGameBtn.addEventListener("click", () => {
+      const isDifferentSet = setupSetIdDraft && setupSetIdDraft !== state.questionSetId;
+      if (isDifferentSet && getUsedTilesCount() > 0 && getUsedTilesCount() < getTotalTilesCount()) {
+        if (!window.confirm("Vahetada küsimustekomplekti? Senised punktid jäävad alles, kuid mängulaud uueneb.")) {
+          return;
+        }
+      }
+
       const cleanNames = setupTeamDrafts.map(
         (n, idx) => n.trim() || DEFAULT_TEAM_NAMES[idx] || `Võistkond ${idx + 1}`
       );
@@ -1194,6 +1341,18 @@
       state.settings.enableDailyDouble = els.optDailyDouble.checked;
       state.settings.enableTimer = els.optTimer.checked;
       state.settings.enableSound = els.optSound.checked;
+
+      if (isDifferentSet) {
+        state.questionSetId = setupSetIdDraft;
+        syncActiveGameData();
+        state.usedTiles = {};
+        const catCount = gameData.categories.length;
+        const rowCount = gameData.categories[0]?.questions.length || 5;
+        state.dailyDoubles = state.settings.enableDailyDouble
+          ? pickDailyDoubles(catCount, rowCount)
+          : [];
+      }
+
       saveState();
       els.setupModal.hidden = true;
       renderAll();

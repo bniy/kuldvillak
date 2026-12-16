@@ -1,33 +1,24 @@
 # Jõulukuldvillak
 
-Pidulik eestikeelne jõuluteemaline **Kuldvillak** (6 kategooriat, 30 küsimust + **Finaalvillak**), mis töötab puhta staatilise veebilehena ilma ühegi serveri või ehitusetapita — ideaalne otse **GitHub Pagesis** majutamiseks.
+Eestikeelne jõuluteemaline **Kuldvillak** 4 erineva küsimustekomplektiga (kokku **120 küsimust + 4 Finaalvillakut**), mis töötab täielikult staatilise veebilehena ja sobib otse **GitHub Pagesis** majutamiseks.
+
+## Küsimuste komplektid
+
+- **1. Pühadeõhtu** (*Mõõdukas*) — Eesti jõulud, jõulukino, tuntud jõuluviisid, pühadetoit & jook, talv & loodus, jõuluvana maailm.
+- **2. Talveklassika** (*Mõõdukas*) — Eesti talv & pühad, ekraanilemmikud, laulud & muusika, jõululaud & köök, pühade sümbolid, kingikott & ajalugu.
+- **3. Pere & sõbrad** (*Veidi lihtsam*) — Päkapiku töökoda, perefilmid & multikad, laulame kaasa, magusad pühad, ümber maailma, talveilm & taevas.
+- **4. Mälumängur** (*Krõbedam*) — Eesti jõulukombed, jõulufilmid, jõululaulud, jõulud laias ilmas, jõuluvana & põdrad, jõulumaitsed.
+
+Komplekti saab vahetada menüüs **Seaded** (kas alustades nullist uut mängu või säilitades tiimide senise punktiseisu järgmiseks vooruks).
 
 ## Võimalused
 
-- **6 jõulukategooriat × 5 raskusastet (100–500 p)**: *Eesti jõulukombed*, *Jõulufilmid*, *Jõululaulud*, *Jõulud laias ilmas*, *Jõuluvana & põdrad* ning *Jõulumaitsed*.
-- **1–6 võistkonda**: kohandatavad nimed, automaatne punktiseisu ja mängitud ruutude salvestamine (`localStorage`), käsitsi punktide korrigeerimine (`+` / `−`) ning valimisjärjekorra jälgimine.
-- **Kuldne üllatus (Päevavillak)**: valikuline reegel, mis peidab lauale 2 panustamisruutu.
-- **Päris Kuldvillaku punktiarvestus**: vale vastus lahutab punktid ja jätab teistele tiimidele võimaluse vastus „varastada“; õige vastus annab punktid ja järgmise küsimuse valimise õiguse.
-- **Finaalvillak**: panuste lukustamine finaalkategooria põhjal, 30-sekundiline mõtlemisaeg, vastuste hindamine ja võitjate autasustamine.
-- **Sisseehitatud küsimuste redaktor**: muuda küsimusi otse brauseris või laadi ühe klõpsuga alla uus `questions.js` fail.
+- **1–6 võistkonda**: kohandatavad nimed, automaatne seisude salvestamine (`localStorage`) ja punktide korrigeerimine otse pultidelt.
+- **Paindlik punktiarvestus**: igas küsimuses saab anda `+` või `−` punkte ühele, mitmele või kõigile tiimidele.
+- **Hõbevillak ja Finaalvillak**: 2 peidetud panustamisruutu mängulaual ning lõpuvoor panuste ja lõpptabeliga.
+- **Küsimuste redaktor**: muuda kõiki 4 komplekti otse brauseris ja laadi soovi korral alla uuendatud `questions.js`.
 
 ## Kuidas hostida GitHub Pagesis
 
-1. Lükka failid (`index.html`, `styles.css`, `questions.js`, `app.js`, `.nojekyll`) oma GitHubi repositooriumi `main` harusse:
-   ```bash
-   git add .
-   git commit -m "Lisa Jõulukuldvillak"
-   git push -u origin main
-   ```
-2. Ava GitHubis oma repositoorium → **Settings** → vasakult menüüst **Pages**.
-3. Jaotises **Build and deployment**:
-   - **Source**: vali `Deploy from a branch`
-   - **Branch**: vali `main` ja kaustaks `/ (root)` → klõpsa **Save**.
-4. Mõnekümne sekundi pärast on mäng avalikult kättesaadav aadressil:
-   `https://<sinu-kasutajanimi>.github.io/kuldvillak/`
-
-## Oma küsimuste lisamine
-
-Küsimuste muutmiseks on kaks mugavat viisi:
-1. **Otse mängus**: klõpsa üleval paremal nuppu **Küsimused**, tee muudatused ja klõpsa **Laadi alla `questions.js`**, seejärel asenda fail repositooriumis.
-2. **Koodis**: ava [`questions.js`](./questions.js) tekstiredaktoris või otse GitHubi veebivaates ja muuda tekste.
+1. Ava GitHubis repositooriumi **Settings → Pages**.
+2. Jaotises **Build and deployment** vali **Source**: `Deploy from a branch`, haruks `main` ja kaustaks `/ (root)` → **Save**.
