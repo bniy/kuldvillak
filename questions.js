@@ -1,6 +1,6 @@
 /**
  * Jõulukuldvillak — Küsimustekomplektid (4 täismahus komplekti: 120 küsimust + 4 Finaalvillakut)
- * Seda faili saab vabalt muuta otse GitHubis või mängusiseses küsimuste redaktoris.
+ * Iga kategooria raskusaste kasvab astmeliselt 100 -> 500 ilma vastust reetvate vihjeteta.
  */
 window.QUESTION_SETS = [
   // =========================================================================
@@ -35,15 +35,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 400,
-            clue: "Just selles Eesti külmapealinnana tuntud Kesk-Eesti linnas kuulutatakse igal kolmandal advendil välja üle-eestiline jõulurahu.",
-            answer: "Mis on Jõgeva?",
-            note: "Jõgeval mõõdeti 1940. aastal ka Eesti ametlik külmarekord −43,5 °C."
-          },
-          {
-            points: 500,
             clue: "Rahvakalendri järgi kestavad jõulupühad 6. jaanuarini, mil kuusk traditsiooniliselt toast välja viiakse. Mis tähtpäev on 6. jaanuaril?",
             answer: "Mis on kolmekuningapäev?",
             note: "Põhjamaades ja vanas Tallinnas pikendati pühadeaega vahel veel nädala võrra nuudi- ehk kanutipäevani (13. jaanuar)."
+          },
+          {
+            points: 500,
+            clue: "Kui Tallinna raekoja aknalt kuulutatakse jõulurahu välja 24. detsembril, siis üle-eestiline jõulurahu kuulutatakse igal kolmandal advendil välja just selles maakonnalinnas.",
+            answer: "Mis on Jõgeva?",
+            note: "Eesti külmapealinnas Jõgeval kuulutatakse üle-eestilist jõulurahu välja alates 2006. aastast."
           }
         ]
       },
@@ -70,15 +70,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 400,
-            clue: "2003. aasta jõulukomöödias „Päkapikk“ (Elf) kasvab jõuluvana töökojas üles tavaline inimene Buddy, keda mängib just see pikka kasvu Ameerika koomik.",
-            answer: "Kes on Will Ferrell?",
-            note: "Buddy rändab filmis põhjapooluselt New Yorki oma pärisisa otsima."
+            clue: "Selles 2006. aasta romantilises jõulukomöödias vahetavad Cameron Diaze ja Kate Winsleti tegelased pühadeks omavahel kodud — üks kolib Los Angelesse ja teine lumisesse Inglise maakülla.",
+            answer: "Mis on „Puhkus“ (The Holiday)?",
+            note: "Meeste peaosi mängivad filmis Jude Law ja Jack Black."
           },
           {
             points: 500,
-            clue: "Selles 2006. aasta romantilises komöödias vahetavad Cameron Diaze ja Kate Winsleti tegelased pühadeks omavahel kodud — üks kolib Los Angelesse ja teine lumisesse Inglise maakülla.",
-            answer: "Mis on „Puhkus“ (The Holiday)?",
-            note: "Meeste peaosi mängivad filmis Jude Law ja Jack Black."
+            clue: "2003. aasta jõulukomöödias „Päkapikk“ (Elf) kasvab jõuluvana töökojas üles tavaline inimene Buddy. Milline pikka kasvu Ameerika koomik ja näitleja kehastab Buddyt?",
+            answer: "Kes on Will Ferrell?",
+            note: "Buddy rändab filmis põhjapooluselt New Yorki oma pärisisa otsima."
           }
         ]
       },
@@ -99,21 +99,21 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "1989. aastal ilmunud ülipopulaarse jõulukasseti ja -albumi „Kauneid jõule“ salvestas just see Karl Madise juhitud Eesti ansambel.",
-            answer: "Mis on Karavan?",
-            note: "Karavani jõuluplaadid kõlavad Eesti kodudes pühade ajal tänaseni."
-          },
-          {
-            points: 400,
             clue: "See Kanada laulja on oma 2011. aasta megamenuka albumiga „Christmas“ saanud hüüdnimeks moodsa aja jõuluhääl, kes ärkab igal novembril „talveunest“.",
             answer: "Kes on Michael Bublé?",
             note: "Albumit on üle maailma müüdud enam kui 16 miljonit eksemplari."
           },
           {
+            points: 400,
+            clue: "1989. aastal ilmunud ülipopulaarse jõulukasseti ja -albumi „Kauneid jõule“ salvestas just see Eesti popansambel.",
+            answer: "Mis on Karavan?",
+            note: "Karl Madise juhitud Karavani jõuluplaadid kõlavad Eesti kodudes pühade ajal tänaseni."
+          },
+          {
             points: 500,
-            clue: "Kuulus talvelaul „Jingle Bells“ („Aisakell“) kirjutati 1857. aastal USA-s algselt hoopis ühe teise sügisese püha, mitte jõulude tähistamiseks. Mis pühaks see loodi?",
+            clue: "Kuulus talvelaul „Jingle Bells“ („Aisakell“) kirjutati 1857. aastal USA-s algselt hoopis ühe teise Ameerika püha, mitte jõulude tähistamiseks. Mis pühaks see loodi?",
             answer: "Mis on tänupüha (Thanksgiving)?",
-            note: " Lisaks oli „Jingle Bells“ 1965. aastal esimene laul, mida astronaudid kosmoses pillidel mängisid."
+            note: "Lisaks oli „Jingle Bells“ 1965. aastal esimene laul, mida astronaudid kosmoses pillidel mängisid."
           }
         ]
       },
@@ -136,19 +136,19 @@ window.QUESTION_SETS = [
             points: 300,
             clue: "Traditsiooniline külm liharoog Eesti jõululaual, mida keedetakse pikalt kootidest, jahutatakse vormis tarrendiks ning süüakse äädika, mädarõika või sinepiga.",
             answer: "Mis on sült?",
-            note: " Õige eesti sült tarretub kontidest keedetud loodusliku kollageeni abil ilma želatiini lisamata."
+            note: "Õige eesti sült tarretub kontidest keedetud loodusliku kollageeni abil ilma želatiini lisamata."
           },
           {
             points: 400,
-            clue: "USA-s ja Suurbritannias populaarne kreemjas pühadejook eggnog valmistatakse piimast, koorest, suhkrust, vürtsidest ja just sellest toiduainest.",
-            answer: "Mis on muna?",
-            note: "Traditsiooniliselt klopitakse munakollased suhkruga vahule ja peale riivitakse muskaatpähklit."
+            clue: "Kuidas nimetatakse USA-s ja Suurbritannias populaarset rammusat pühadejooki, mida valmistatakse vahustatud munadest, piimast, koorest, suhkrust ja muskaatpähklist?",
+            answer: "Mis on eggnog (munaliköör / munapunš)?",
+            note: "Täiskasvanute versioonile lisatakse sageli ka sorts rummi, brändit või burbooni."
           },
           {
             points: 500,
-            clue: "Seda kõrget kuplikujulist rosinate ja sukaadiga Itaalia pühadesaia, mis on pärit Milanost, müüakse detsembris suurtes kinkekarpides ka Eesti poodides.",
+            clue: "Kuidas nimetatakse Itaaliast pärit kõrget kuplikujulist rosinate ja suhkrustatud puuviljadega pühadesaia, mida müüakse detsembris suurtes kinkekarpides?",
             answer: "Mis on panettone?",
-            note: "Õhulise tekstuuri saamiseks kergitatakse panettone tainast juuretisega mitu ööpäeva."
+            note: "Milanost pärit panettone tainast kergitatakse õhulise tekstuuri saamiseks juuretisega mitu ööpäeva."
           }
         ]
       },
@@ -157,33 +157,33 @@ window.QUESTION_SETS = [
         questions: [
           {
             points: 100,
-            clue: "Mitu sümmeetrilist haru ehk tippu on tavalisel looduslikul lumehelbel?",
-            answer: "Mis on kuus (6)?",
-            note: "Kuusnurkne kuju tuleneb veemolekulide paiknemisest jääkristalli võres."
-          },
-          {
-            points: 200,
             clue: "See musta pealae ja erkpunase kõhuga talilind on sagedane modell põhjamaistel jõulukaartidel ja -markidel.",
             answer: "Mis on leevike?",
             note: "Erkpunane kõht on ainult isaslinnul; emaslinnu kõhualune on hallikaspruun."
           },
           {
+            points: 200,
+            clue: "Mitu sümmeetrilist haru ehk tippu on tavalisel looduslikul lumehelbel?",
+            answer: "Mis on kuus (6)?",
+            note: "Kuusnurkne kuju tuleneb veemolekulide paiknemisest jääkristalli võres."
+          },
+          {
             points: 300,
-            clue: "Paljud pered toovad kuuse asemel tuppa just selle okaspuu (nt kaukaasia ...), sest selle pehmed lapikud okkad ei pudene kuivades põrandale.",
-            answer: "Mis on nulg?",
-            note: "Kaukaasia nulg on Euroopas üks populaarsemaid istandustes kasvatatud jõulupuid."
+            clue: "Jõulukaartidel joonistatakse jääkarusid ja pingviine sageli koos lumes mängima. Miks ei kohtu nad vabas looduses tegelikult mitte kunagi?",
+            answer: "Mis on see, et jääkarud elavad põhjapoolkeral (Arktikas) ja pingviinid lõunapoolkeral?",
+            note: "Looduslikult elavad pingviinid peaaegu eranditult lõunapoolkeral, jääkarud aga ainult Arktikas."
           },
           {
             points: 400,
-            clue: "Inglise ja Ameerika jõulutraditsioonis riputatakse ukseavasse igihaljas taim (mistletoe), mille all kohtudes tuleb teineteisele suudlus anda. Mis taim see on eesti keeles?",
-            answer: "Mis on puuvõõrik?",
-            note: "Valgete marjadega puuvõõrik kasvab poolparasiidina lehtpuude okstel."
+            clue: "Paljud pered toovad jõuludeks hariliku kuuse asemel tuppa ühe teise okaspuu perekonna esindaja, sest selle pehmed lapikud okkad ei torgi ega pudene kuivades põrandale. Mis puu see on?",
+            answer: "Mis on nulg?",
+            note: "Eriti levinud jõulupuu on istandustes kasvatatud kaukaasia nulg."
           },
           {
             points: 500,
-            clue: "Jõulukaartidel joonistatakse jääkarusid ja pingviine sageli koos lumes mängima. Miks ei kohtu nad vabas looduses tegelikult mitte kunagi?",
-            answer: "Mis on see, et jääkarud elavad põhjapoolkeral (Arktikas) ja pingviinid lõunapoolkeral?",
-            note: "Ainus erand on Galápagose pingviin, kes ujub vahel ekvaatori lähedal vaevu põhjapoolkerale, kuid Arktikasse ei jõua kunagi."
+            clue: "Inglise ja Ameerika jõulutraditsioonis riputatakse ukseavasse valgete marjadega poolparasiitne igihaljas taim (inglise keeles mistletoe), mille all kohtudes tuleb suudlus anda. Mis on selle taime eestikeelne nimi?",
+            answer: "Mis on puuvõõrik?",
+            note: "Puuvõõrik kasvab looduses kerajate puhmastena lehtpuude okstel ja on viimastel aastakümnetel levinud ka Lõuna-Eestisse."
           }
         ]
       },
@@ -204,15 +204,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Millist jooki ja millist maiust jäetakse USA-s ja Kanadas jõuluööl jõuluvanale kuuse juurde lauale kehakinnituseks?",
+            clue: "Millist jooki ja millist küpsetist jäetakse USA-s ja Kanadas jõuluööl jõuluvanale kuuse juurde lauale kehakinnituseks?",
             answer: "Mis on piim ja küpsised?",
             note: "Suurbritannias jäetakse jõuluvanale piima asemel tihti hoopis klaasike šerrit ja porgand põhjapõdrale."
           },
           {
             points: 400,
-            clue: "Jõuluvana ametlik peapostkontor, kuhu saabub igal aastal üle poole miljoni kirja kogu maailmast, asub Soomes polaarjoonel just selles linnas.",
-            answer: "Mis on Rovaniemi?",
-            note: "Rovaniemi on Lapimaa maakonna keskus."
+            clue: "Soomes Rovaniemi Jõuluvana külas on maapinnale märgitud üks kuulus geograafiline joon (laiuskraad umbes 66°33′), mille ületamise eest saavad külastajad ka tunnistuse. Mis joon see on?",
+            answer: "Mis on põhjapolaarjoon (polaarjoon)?",
+            note: "Polaarjoonest põhja pool esinevad suvel polaarpäev ja talvel polaaröö."
           },
           {
             points: 500,
@@ -257,21 +257,21 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Vanasti sulatati pühade ja aastavahetuse ajal kulbis metalli ning valati külma vette, et varju kuju järgi uut aastat ennustada. Mis metalli nime see komme kannab?",
-            answer: "Mis on õnnetina (tinavalamine)?",
-            note: "Tänapäeval soovitatakse plii sisalduse tõttu kasutada puhast tina või mesilasvaha."
+            clue: "Astronoomilise talve alguses detsembri lõpus saab üks Eesti linn ametlikult talvepealinna tiitli. Mis linn see on?",
+            answer: "Mis on Otepää?",
+            note: "Kevadpealinn on Türi, suvepealinn Pärnu ja sügispealinn Narva."
           },
           {
             points: 400,
-            clue: "13. detsembril tähistatakse Rootsis ja Eesti rannarootsi aladel valgusepüha, mil valges kleidis neiu kannab peas küünlapärga. Mis püha see on?",
-            answer: "Mis on luutsinapäev (püha Lucia päev)?",
-            note: "Luutsinapäeval küpsetatakse Rootsis kollaseid safraniga saiakesi nimega lussekatter."
+            clue: "Kuidas nimetati Eestis vanasti aastavahetuse pühi (skandinaavia laensõnaga „uus aasta“), mida Nõukogude perioodil tähistati ametlikult jõulude asemel?",
+            answer: "Mis on näärid?",
+            note: "Jõuluvana asemel käis sel ajal lastel külas näärivana."
           },
           {
             points: 500,
-            clue: "Astronoomilise talve alguses detsembri lõpus saab üks Lõuna-Eesti linn ametlikult Eesti talvepealinna tiitli. Mis linn see on?",
-            answer: "Mis on Otepää?",
-            note: "Kevadpealinn on Türi, suvepealinn Pärnu ja sügispealinn Narva."
+            clue: "13. detsembril tähistatakse Rootsis ja Eesti rannarootsi aladel valgusepüha, mil valges rüüs neiu kannab peas põlevate küünaldega pärga. Mis päev see on?",
+            answer: "Mis on luutsinapäev (püha Lucia päev)?",
+            note: "Püha Lucia nime seostatakse ladinakeelse sõnaga lux ehk valgus."
           }
         ]
       },
@@ -286,15 +286,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "Selles Janno Põldma ja Heiki Ernitsa 2001. aasta Eesti joonisfilmis satuvad kaks täpilist putukat Tim ja Mia koos maha saetud metsakuusega inimeste tuppa.",
-            answer: "Mis on „Lepatriinude jõulud“?",
-            note: "Tegu oli esimese täispika Eesti animafilmiga, mis jõudis kinolevisse."
-          },
-          {
-            points: 300,
             clue: "Mis on filmi „Üksinda kodus“ peategelase Kevini ja tema suure perekonna perekonnanimi?",
             answer: "Mis on McCallister?",
             note: "Kevini täisnimi filmis on Kevin McCallister."
+          },
+          {
+            points: 300,
+            clue: "Selles Janno Põldma ja Heiki Ernitsa 2001. aasta Eesti joonisfilmis satuvad kaks väikest putukat Tim ja Mia koos maha saetud metsakuusega inimeste tuppa.",
+            answer: "Mis on „Lepatriinude jõulud“?",
+            note: "Tegu oli esimese täispika Eesti animafilmiga, mis jõudis kinolevisse."
           },
           {
             points: 400,
@@ -304,9 +304,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 500,
-            clue: "1946. aasta Ameerika jõuluklassikas „See imeline elu“ (It's a Wonderful Life) näitab kaitseingel Clarence peategelasele George Baileyle, milline oleks kodulinn siis, kui George...",
-            answer: "Mis on: poleks kunagi sündinud?",
-            note: "James Stewarti kehastatud George mõistab tänu sellele, kui paljude inimeste elu ta paremaks on muutnud."
+            clue: "Selles Frank Capra 1946. aasta mustvalges Ameerika jõuluklassikas näitab kaitseingel Clarence meeleheitel pereisale George Baileyle, milline oleks kodulinn siis, kui mees poleks kunagi sündinud. Mis film see on?",
+            answer: "Mis on „See imeline elu“ (It's a Wonderful Life)?",
+            note: "James Stewarti peaosaga filmist sai USA televisiooni üks armastatumaid jõulutraditsioone."
           }
         ]
       },
@@ -356,27 +356,27 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "Kuldollane magushapu hoidis nelgi ja kaneeliga marineeritud suurest aedviljast, mis käib Eestis verivorsti ja prae kõrvale.",
+            clue: "Kuldkollane magushapu hoidis nelgi ja kaneeliga marineeritud suurest aedviljast, mis käib Eestis verivorsti ja prae kõrvale.",
             answer: "Mis on kõrvitsasalat (marineeritud kõrvits)?",
             note: "Nelgiterad annavad marineeritud kõrvitsale iseloomuliku jõulumaitse."
           },
           {
             points: 300,
-            clue: "Millisest teraviljast keedetakse piimaga Põhjamaade traditsiooniline valge jõulupuder, mille sisse peidetakse õnnemandel?",
+            clue: "Millisest teraviljast keedetakse piimaga Põhjamaade traditsiooniline valge jõulupuder, mille sisse peidetakse üks õnnemandel?",
             answer: "Mis on riis (riisipuder)?",
             note: "Sajandeid tagasi oli imporditud riis Põhjamaades kallis pidupäevatoit."
           },
           {
             points: 400,
-            clue: "Suurbritannias ja Põhja-Ameerikas on jõululaua keskpunktiks enamasti just see suur ahjus küpsetatud kodulind.",
-            answer: "Mis on kalkun?",
-            note: "Enne Ameerikast pärit kalkuni levimist küpsetati Inglismaal jõuludeks sagedamini hane."
+            clue: "Prantsusmaa traditsiooniline jõulukook Bûche de Noël on šokolaadikreemiga kaetud rullbiskviit, mille pind kujundatakse kahvliga puukoore sarnaseks. Mida sõna „bûche“ tähendab ehk mida see kook sümboliseerib?",
+            answer: "Mis on jõuluhalg (puuhalg)?",
+            note: "Magustoit meenutab vana Euroopa kommet põletada koldes pühade ajal suurt jõuluhalgu."
           },
           {
             points: 500,
-            clue: "Prantsusmaal serveeritakse jõuludeks šokolaadikreemiga kaetud rullbiskviiti Bûche de Noël, mis imiteerib oma kujult ja mustrilt just seda kaminasse pandavat eset.",
-            answer: "Mis on puuhalg (jõuluhalg)?",
-            note: "Magustoit meenutab vana Euroopa kommet põletada koldes pühade ajal suurt jõuluhalgu."
+            clue: "Rootsi jõuluaja kuulsatele S-tähe kujulistele kollastele saiakestele (lussekatter) annab iseloomuliku kuldse värvi ja aroomi just see maailma kalleimaks peetav vürts.",
+            answer: "Mis on safran?",
+            note: "Safranit saadakse safrankrookuse kuivatatud emakasuudmetest."
           }
         ]
       },
@@ -391,15 +391,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "Mitu küünalt on klassikalisel lauale pandaval advendipärjal?",
-            answer: "Mis on neli (4)?",
-            note: "Igal advendipühapäeval süüdatakse üks küünal juurde."
+            clue: "Mitu numbriga luuki on klassikalisel šokolaadi-advendikalendril?",
+            answer: "Mis on 24?",
+            note: "Luugid loevad detsembripäevi esimesest kuupäevast kuni jõululaupäevani."
           },
           {
             points: 300,
-            clue: "Mitu luuki on traditsioonilisel advendikalendril, mis loeb päevi esimesest detsembrist kuni jõululaupäevani?",
-            answer: "Mis on 24?",
-            note: "Esimesed trükitud advendikalendrid valmistati 20. sajandi alguses Saksamaal."
+            clue: "Mitu küünalt on traditsioonilisel lauale pandaval ümmargusel advendipärjal?",
+            answer: "Mis on neli (4)?",
+            note: "Igal advendipühapäeval süüdatakse üks küünal juurde."
           },
           {
             points: 400,
@@ -409,9 +409,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 500,
-            clue: "Enne kui Saksamaal hakati 19. sajandil puhuma klaasist jõulukuule, riputati kuuseokstele punaseid söödavaid vilju, millest jõulukuulid ka oma ümara kuju said. Mis vilju kuusele riputati?",
+            clue: "Enne kui Saksamaal hakati 19. sajandil puhuma klaasist jõulukuule, riputati kuuseokstele söödavaid vilju, mille kuju järgi esimesed ümarad klaaskuulid loodi. Mis vilju kuusele riputati?",
             answer: "Mis on õunad?",
-            note: "Legendi järgi hakkasid Lauscha klaasipuhujad klaasõunu valmistama aastal, mil õunasaak ikaldus."
+            note: "Pärimuse järgi hakkasid Lauscha klaasipuhujad klaasõunu valmistama aastal, mil õunasaak ikaldus."
           }
         ]
       },
@@ -432,21 +432,21 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Mitu hommikumaa tarka ehk kuningat tõid piibliloo järgi Jeesuslapsele kingituseks kulda, viirukit ja mürri?",
-            answer: "Mis on kolm (3)?",
-            note: "Hiljem said nad kristlikus pärimuses nimedeks Caspar, Melchior ja Balthasar."
+            clue: "Millise suure sõja esimesel talvel ronisid Saksa ja Briti sõdurid jõuluõhtul läänerindel kaevikutest välja, laulsid koos jõululaule ja pidasid eikellegimaal maha kuulsa jõuluvaherahu?",
+            answer: "Mis on Esimene maailmasõda?",
+            note: "Spontaanne relvarahu leidis aset 1914. aasta jõulude ajal Belgias Ypres'i ümbruses."
           },
           {
             points: 400,
-            clue: "Maailma esimene trükitud jõulukaart saadeti 1843. aastal teele just selles Euroopa pealinnas, kus samal talvel ilmus ka Charles Dickensi „Jõululugu“.",
-            answer: "Mis on London?",
-            note: "Esimese jõulukaardi tellis Sir Henry Cole, et säästa aega käsitsi pühadekirjade kirjutamiselt."
+            clue: "Hommikumaa targad tõid piibliloo järgi vastsündinud Jeesusele kolm väärtuslikku kingitust: kulda, viirukit ja veel üht lõhnavat puuvaiku. Mis oli see kolmas kingitus?",
+            answer: "Mis on mürr?",
+            note: "Mürri kasutati antiikajal kalli salvide, parfüümide ja ravimite koostisosana."
           },
           {
             points: 500,
-            clue: "1914. aasta detsembris ronisid Saksa ja Briti sõdurid läänerindel kaevikutest välja, vahetasid suveniire, laulsid jõululaule ja mängisid eikellegimaal jalgpalli. Millise sõja ajal see kuulus jõuluvaherahu toimus?",
-            answer: "Mis on Esimene maailmasõda?",
-            note: "Spontaanne relvarahu leidis aset sõja esimesel jõuluõhtul Belgias Ypres'i ümbruses."
+            clue: "Maailma esimene trükitud ja müügiks toodetud jõulukaart saadeti 1843. aastal postiga laiali just selles Euroopa pealinnas.",
+            answer: "Mis on London?",
+            note: "Esimese 1000 eksemplaris trükitud jõulukaardi tellis Londonis Sir Henry Cole, kasutades äsja loodud ühepennist postmarki."
           }
         ]
       }
@@ -479,25 +479,25 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "Millises Maa kõige põhjapoolsemas geograafilises punktis asub Ameerika jõulufilmide järgi jõuluvana mänguasjatehas?",
-            answer: "Mis on põhjapoolus (põhjanaba)?",
-            note: "Euroopas paigutatakse jõuluvana kodu seevastu enamasti Soome Lapimaale või Gröönimaale."
-          },
-          {
-            points: 300,
-            clue: "Taani mänguasjatootja, kelle klotsikomplektid ja teemalised advendikalendrid on aastakümneid olnud laste jõulusoovide tipus.",
-            answer: "Mis on LEGO?",
-            note: "Nimi LEGO tuleb taanikeelsest väljendist „leg godt“ ehk „mängi hästi“."
-          },
-          {
-            points: 400,
             clue: "Kuidas nimetatakse seltskondlikku kingivahetust (inglise keeles Secret Santa), kus iga osaleja tõmbab sedeliga ühe kaaslase nime ja teeb kingi vaid talle?",
             answer: "Mis on loosipakk?",
             note: "Loosipakk on levinud tava nii Eesti kooliklassides, kontorites kui ka suuremates peredes."
           },
           {
+            points: 300,
+            clue: "Selle 1932. aastal asutatud Taani mänguasjatootja teemalised advendikalendrid (nt City, Friends ja Star Wars) kuuluvad igal detsembril laste menukaimate kingisoovide hulka.",
+            answer: "Mis on LEGO?",
+            note: "Nimi LEGO tuleb taanikeelsest väljendist „leg godt“ ehk „mängi hästi“."
+          },
+          {
+            points: 400,
+            clue: "1980. aasta jõulude ülemaailmseks müügihitiks sai ühe Ungari arhitektuuriprofessori leiutatud kuuevärviline pööratavate tahkudega nuputamismänguasi. Mis mänguasi see on?",
+            answer: "Mis on Rubiku kuubik?",
+            note: "Ernő Rubiku leiutist on maailmas müüdud üle poole miljardi eksemplari."
+          },
+          {
             points: 500,
-            clue: "1997. aasta jõulude üks kuulsamaid hitte oli väike munakujuline võtmehoidja Jaapanist, mille ekraanil elavat digitaalset lemmiklooma tuli iga päev toita. Mis mänguasi see oli?",
+            clue: "1997. aasta jõulude kuumim elektrooniline kingihitt oli väike munakujuline võtmehoidja Jaapanist, mille ekraanil elavat digitaalset lemmiklooma tuli iga päev toita. Mis mänguasi see oli?",
             answer: "Mis on Tamagotchi?",
             note: "Tamagotchisid on maailmas müüdud kokku ligi 100 miljonit."
           }
@@ -520,7 +520,7 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Rootsis koguneb pea pool riiki igal jõululaupäeval kell 15 teleri ette vaatama ühe kuulsa meremehesärgis Disney pardi pühadesaadet. Kes on see tegelane?",
+            clue: "Rootsis koguneb pea pool riiki igal jõululaupäeval kell 15 teleri ette vaatama ühe kuulsa kergesti ärrituva Disney pardi pühadesaadet. Kes on see tegelane?",
             answer: "Kes on Piilupart Donald (Kalle Anka)?",
             note: "Traditsiooniline saade „Kalle Anka och hans vänner önskar God Jul“ on Rootsi eetris igal aastal alates 1960. aastast."
           },
@@ -532,7 +532,7 @@ window.QUESTION_SETS = [
           },
           {
             points: 500,
-            clue: "Esimeses „Üksinda kodus“ filmis jätavad murdvargad Harry ja Marv igas tühjendatud majas kraanikausis vee jooksma. Millise veeuputusele viitava hüüdnimega nad oma duot kutsuvad?",
+            clue: "Esimeses „Üksinda kodus“ filmis jätavad murdvargad Harry ja Marv oma visiitkaardina igas tühjendatud majas kraanikausis vee jooksma. Millise hüüdnimega nad oma duot ise kutsuvad?",
             answer: "Mis on Märjad Bandiidid (Wet Bandits)?",
             note: "Teises filmis nimetab Marv nad kleeplindi järgi ümber Kleepuvateks Bandiitideks (Sticky Bandits)."
           }
@@ -543,9 +543,9 @@ window.QUESTION_SETS = [
         questions: [
           {
             points: 100,
-            clue: "Millise ingliskeelse uusaastasooviga lõpeb tuntud laulurida: „We wish you a Merry Christmas and a ...“?",
-            answer: "Mis on „Happy New Year“?",
-            note: "Laul pärineb 16. sajandi Inglismaalt."
+            clue: "Millisest tegelasest lauldakse tuntud Eesti lastelaulus sõnadega: „... on väike mees, kõnnib tasa sambla sees, habe kohev, habe lai“?",
+            answer: "Kes on päkapikk?",
+            note: "Laul jätkub ridadega: „tahaks teada, kus ta käis“."
           },
           {
             points: 200,
@@ -557,11 +557,11 @@ window.QUESTION_SETS = [
             points: 300,
             clue: "Mis keeles kirjutati algselt maailma tuntuim jõululaul „Püha öö“ enne, kui see tõlgiti enam kui 300 keelde?",
             answer: "Mis on saksa keel („Stille Nacht“)?",
-            note: "Eestikeelsete sõnade autoriks on kirikuõpetaja Karl August Hermann / Martin Lipp."
+            note: "Laul sündis 1818. aastal Salzburgi lähedal."
           },
           {
             points: 400,
-            clue: "Elvis Presley kuulsas kurvameelses pühadehitis ei ole ilma kallimata veedetud jõulud mitte valged, vaid just seda värvi („... Christmas“).",
+            clue: "Elvis Presley kuulsas jõululaulus ei ole ilma kallimata veedetud jõulud mitte valged, vaid just seda värvi („... Christmas without you“).",
             answer: "Mis on sinine („Blue Christmas“)?",
             note: "Inglise keeles tähendab „blue“ ühtlasi kurba või igatsevat meeleolu."
           },
@@ -590,21 +590,21 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "See aromaatne pruun vürts, mida saadakse troopilise puu kuivatatud koorest ja müüakse ka rullikeerdunud koorepulgana, annab maitse nii piparkookidele kui kaneelirullidele.",
-            answer: "Mis on kaneel?",
-            note: "Kaneelikoort kasutatakse terve pulgana sageli ka hõõgveini maitsestamiseks."
-          },
-          {
-            points: 400,
-            clue: "Koduse piparkoogiglasuuri valmistamiseks vahustatakse tuhksuhkur vähese happe ja just selle toore muna osaga, et glasuur jääks lumivalge ja kuivaks kõvaks.",
+            clue: "Koduse piparkoogiglasuuri valmistamiseks vahustatakse tuhksuhkur vähese sidrunimahla ja just selle toore muna osaga, et glasuur jääks lumivalge ja kuivaks kõvaks.",
             answer: "Mis on munavalge?",
             note: "Ühe munavalge kohta kulub paksu glasuuri saamiseks umbes 150–200 grammi tuhksuhkrut."
           },
           {
+            points: 400,
+            clue: "Lisaks kaneelile, nelgile ja ingverile kuulub piparkoogivürtside segusse ja Skandinaavia pühadesaiadesse see roheliste kupardega aromaatne idamaine vürts.",
+            answer: "Mis on kardemon?",
+            note: "Kardemon on safrani ja vanilli järel üks maailma hinnalisemaid vürtse."
+          },
+          {
             points: 500,
-            clue: "Martsipani valmistamiseks segatakse suhkruga kokku peeneks jahvatatud mass just nendest pähklilaadsetest luuviljadest.",
-            answer: "Mis on mandlid?",
-            note: "Mida suurem on mandlite osakaal suhkru suhtes, seda kvaliteetsemaks martsipani peetakse."
+            clue: "1982. aastal Itaalias turule toodud ümmargune sarapuupähkli-vahvlikomm, mis on mähitud kuldsesse fooliumpaberisse ja kuulub pühade ajal populaarseimate kinkekommide hulka.",
+            answer: "Mis on Ferrero Rocher?",
+            note: "Kommi keskel on terve röstitud sarapuupähkel pähklikreemi, krõbeda vahvlikesta ja šokolaadi-pähklikatte sees."
           }
         ]
       },
@@ -613,7 +613,7 @@ window.QUESTION_SETS = [
         questions: [
           {
             points: 100,
-            clue: "Milline aastaaeg valitseb jõulupühade ajal Austraalias ja Uus-Meremaal, kus pühi tähistatakse sageli rannaliival ja grillides?",
+            clue: "Milline aastaaeg valitseb jõulupühade ajal lõunapoolkera riikides, näiteks Uus-Meremaal ja Argentinas, kus pühi tähistatakse sageli rannas ja grillides?",
             answer: "Mis on suvi?",
             note: "Detsember on lõunapoolkeral esimene suvekuu."
           },
@@ -631,9 +631,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 400,
-            clue: "Venezuela pealinnas Caracases suletakse jõuluhommikul tänavad autodele, sest tuhanded elanikud veerevad varahommikusele jumalateenistusele just nende ratastega jalanõudega.",
-            answer: "Mis on rulluisud?",
-            note: "Lapsed lähevad seal jõuluööl varakult magama, et hommikul koos perega rulluisutama jõuda."
+            clue: "Poolas, Tšehhis ja Slovakkias ei ole jõululaupäeva pidulaua peamiseks roaks mitte sealiha, vaid just see mageveekala, keda vanema kombe kohaselt hoiti enne pühi paar päeva isegi koduses vannis.",
+            answer: "Mis on karpkala?",
+            note: "Üht karpkala soomust kantakse rahakotis kaasas, et see tooks uuel aastal rahaõnne."
           },
           {
             points: 500,
@@ -666,15 +666,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 400,
-            clue: "Kuidas nimetatakse eesti keeles tugeva tuulega lumesadu, mis keerutab lund õhus ja kuhjab teedele hangesid?",
-            answer: "Mis on tuisk?",
-            note: "Madalat tuisku, mis kannab lund vaid mööda maapinda ilma et lund juurde sajaks, kutsutakse pinnatuisuks."
+            clue: "Mis nime kannab soome keelest ka eesti keelde jõudnud mõiste, millega tähistatakse Lapimaa polaarööd ning laiemalt Põhjamaade sügavaimat ja pimedaimat talveaega?",
+            answer: "Mis on kaamos?",
+            note: "Põhja-Soomes Utsjoel kestab päikesetõusuta kaamoseaeg ligi kaks kuud."
           },
           {
             points: 500,
-            clue: "Jõululugudes juhatas kolme tarka Jeesuslapse sünnikohani taevasse ilmunud eriline ere valgusobjekt. Kuidas seda nimetatakse?",
-            answer: "Mis on Petlemma täht (jõulutäht)?",
-            note: "Astronoomid on oletanud, et tegu võis olla Jupiteri ja Saturni haruldase lähenemisega ehk konjunktsiooniga."
+            clue: "Talveöödel paistab Eesti lõunataevas selgelt üks kuulus tähtkuju, mille keskel moodustavad kolm reas säravat tähte kreeka mütoloogia vägeva küti „vöö“ (eesti rahvaastronoomias ka Koot ja Reha). Mis tähtkuju see on?",
+            answer: "Mis on Orion?",
+            note: "Orioni kolme vöötähte on Euroopa rahvapärimuses kutsutud ka Kolmeks Kuningaks ehk kolmeks hommikumaa targaks."
           }
         ]
       }
@@ -688,7 +688,7 @@ window.QUESTION_SETS = [
   },
 
   // =========================================================================
-  // KOMPLEKT 4: Mälumängur (Algne krõbedam komplekt)
+  // KOMPLEKT 4: Mälumängur (Krõbedam komplekt)
   // =========================================================================
   {
     id: "komplekt-4",
@@ -795,9 +795,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 500,
-            clue: "1970. aastal Puerto Rico laulja José Feliciano kirjutatud kakskeelne jõuluhitt, mille kahesõnaline hispaaniakeelne pealkiri tähendab tõlkes „Häid jõule“.",
-            answer: "Mis on „Feliz Navidad“?",
-            note: "Laulus on kokku vaid 19 erinevat sõna — 6 hispaania ja 13 inglise keeles."
+            clue: "Kelle 1942. aasta esituses kõlav „White Christmas“ on Guinnessi rekordite raamatu järgi läbi aegade enimmüüdud füüsiline singel maailmas (üle 50 miljoni koopia)?",
+            answer: "Kes on Bing Crosby?",
+            note: "Laulu autor on Ameerika helilooja Irving Berlin."
           }
         ]
       },
@@ -806,9 +806,9 @@ window.QUESTION_SETS = [
         questions: [
           {
             points: 100,
-            clue: "Soomes asuv Rovaniemi linn ja Korvatunturi mägi selles põhjapoolses maakonnas on tuntud jõuluvana ametliku kodupaigana.",
+            clue: "Soomes asuv Korvatunturi mägi selles põhjapoolses maakonnas on tuntud jõuluvana põlise kodupaigana.",
             answer: "Mis on Lapimaa?",
-            note: "Polaarjoonel asuvas Rovaniemi Jõuluvana külas käib igal aastal sadu tuhandeid külastajaid."
+            note: "Polaarjoonel asuvas Lapimaa keskuses Rovaniemis tegutseb Jõuluvana küla."
           },
           {
             points: 200,
@@ -818,9 +818,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Skandinaavia maades peidetakse jõulupudru sisse üksainus selline kooritud pähkel ehk luuvili — leidjale ennustab see uueks aastaks head õnne.",
-            answer: "Mis on mandel?",
-            note: "Mandli leidja saab sageli auhinnaks martsipanist põrsa."
+            clue: "Mehhikost pärit erkpunaste kõrglehtedega potitaim (inglise keeles poinsettia), mis on detsembris üks populaarsemaid toalilli, kannab eesti keeles just seda nime.",
+            answer: "Mis on jõulutäht (kaunis piimalill)?",
+            note: " Punased ei ole sellel taimel mitte õied, vaid väikesi kollaseid õisi ümbritsevad kõrglehed."
           },
           {
             points: 400,
@@ -847,15 +847,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "Jõuluvana ajalooliseks eeskujuks on 4. sajandil Väike-Aasias Myra linnas elanud helde piiskop, kelle mälestuspäeva tähistatakse 6. detsembril.",
-            answer: "Kes on püha Nikolaus (Saint Nicholas)?",
-            note: "Hollandikeelsest nimekujuks Sinterklaas kujunes inglise keeles Santa Claus."
-          },
-          {
-            points: 300,
             clue: "Kuigi punakuuelist jõuluvana joonistati varemgi, kinnistas 1931. aastal kunstnik Haddon Sundblomi reklaamidega tänapäevase muheda jõuluvana kuvandi just see joogitootja.",
             answer: "Mis on Coca-Cola?",
             note: "Sundblom maalis Coca-Cola jõulereklaamide jaoks jõuluvana üle 30 aasta."
+          },
+          {
+            points: 300,
+            clue: "Jõuluvana ajalooliseks eeskujuks on 4. sajandil Väike-Aasias Myra linnas elanud helde piiskop, kelle mälestuspäeva tähistatakse 6. detsembril.",
+            answer: "Kes on püha Nikolaus (Saint Nicholas)?",
+            note: "Hollandikeelsest nimekujuks Sinterklaas kujunes inglise keeles Santa Claus."
           },
           {
             points: 400,
@@ -894,15 +894,15 @@ window.QUESTION_SETS = [
           },
           {
             points: 400,
-            clue: "Seda kuivatatud puuviljade, martsipani ja paksu tuhksuhkrukattega piklikku Saksa jõulukeeksi küpsetatakse eriti kuulsalt Dresdeni linnas.",
-            answer: "Mis on stollen (Christstollen)?",
-            note: "Dresdeni stollen'i retsepti ja nime kaitseb Euroopa Liidu geograafiline tähis."
+            clue: "Jaan Krossi kuulsas jutustuses „Mardileib“ segab Tallinna Raeapteegi sell Mart haigele raehärrale mõru ravimi asemel kokku ühe tänapäevalgi armastatud maiustuse. Mis maiustusest on jutt?",
+            answer: "Mis on martsipan?",
+            note: "Tallinn ja Lübeck on mõlemad tuntud oma sajanditepikkuse martsipanitraditsiooni poolest."
           },
           {
             points: 500,
-            clue: "Jaan Krossi kuulsas jutustuses segab Tallinna Raeapteegi sell Mart raehärrale ravimi asemel kokku mandlitest ja suhkrust maiuse. Mis maiustusest on jutt?",
-            answer: "Mis on martsipan („Mardileib“)?",
-            note: "Tallinn ja Lübeck on mõlemad tuntud oma sajanditepikkuse martsipanitraditsiooni poolest."
+            clue: "Kuidas nimetatakse Saksamaalt Dresdenist pärit kuulsat piklikku jõulukeeksi, mis sisaldab kuivatatud puuvilju ja martsipani ning kaetakse paksult või ja tuhksuhkruga?",
+            answer: "Mis on stollen (Christstollen)?",
+            note: "Dresdeni stollen'i retsepti ja nime kaitseb Euroopa Liidu geograafiline tähis."
           }
         ]
       }
