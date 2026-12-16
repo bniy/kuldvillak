@@ -461,7 +461,8 @@
       wagerLocked: !isDailyDouble,
       effectivePoints: question.points,
       answerShown: false,
-      penalizedTeams: new Set()
+      previousActiveTeamIdx: state.activeTeamIdx,
+      verdicts: {}
     };
 
     els.qCategory.textContent = category.title;
@@ -542,61 +543,82 @@
     renderQuestionScoringGrid();
   }
 
+  function applyTeamQuestionVerdict(idx, clickedVerdict) {
+    if (!activeQuestion) return;
+    const pts = activeQuestion.effectivePoints;
+    const team = state.teams[idx];
+    if (!team) return;
+
+    const prevVerdict = activeQuestion.verdicts[idx] || null;
+    const nextVerdict = prevVerdict === clickedVerdict ? null : clickedVerdict;
+
+    if (prevVerdict === "correct") team.score -= pts;
+    if (prevVerdict === "wrong") team.score += pts;
+
+    if (nextVerdict === "correct") {
+      team.score += pts;
+      SoundFX.correct();
+    } else if (nextVerdict === "wrong") {
+      team.score -= pts;
+      SoundFX.wrong();
+    }
+
+    activeQuestion.verdicts[idx] = nextVerdict;
+
+    // Keep board control with the first team marked correct, or restore original chooser
+    const firstCorrectIdx = state.teams.findIndex((_, tIdx) => activeQuestion.verdicts[tIdx] === "correct");
+    state.activeTeamIdx =
+      firstCorrectIdx !== -1 ? firstCorrectIdx : activeQuestion.previousActiveTeamIdx;
+
+    saveState();
+    renderScoreboard();
+    renderQuestionScoringGrid();
+  }
+
   function renderQuestionScoringGrid() {
     if (!activeQuestion) return;
     const pts = activeQuestion.effectivePoints;
     els.qScoringGrid.innerHTML = "";
 
-    const teamsToShow = activeQuestion.isDailyDouble
-      ? [{ team: state.teams[state.activeTeamIdx], idx: state.activeTeamIdx }]
-      : state.teams.map((team, idx) => ({ team, idx }));
+    const hasAnyVerdict = Object.values(activeQuestion.verdicts).some(Boolean);
+    els.qFinishNoWinnerBtn.textContent = hasAnyVerdict ? "Valmis" : "Keegi ei vastanud";
+    els.qFinishNoWinnerBtn.classList.toggle("btn-primary", hasAnyVerdict);
+    els.qFinishNoWinnerBtn.classList.toggle("btn-quiet", !hasAnyVerdict);
 
-    teamsToShow.forEach(({ team, idx }) => {
+    state.teams.forEach((team, idx) => {
+      const verdict = activeQuestion.verdicts[idx] || null;
       const unit = document.createElement("div");
-      unit.className = "score-judge-unit";
+      unit.className = `score-judge-unit${verdict ? " has-verdict" : ""}`;
 
       const nameEl = document.createElement("span");
       nameEl.className = "judge-team-name";
       nameEl.textContent = team.name;
 
+      const scoreEl = document.createElement("span");
+      scoreEl.className = "judge-team-score";
+      scoreEl.textContent = String(team.score);
+
       const btns = document.createElement("div");
       btns.className = "judge-btns";
 
-      const alreadyPenalized = activeQuestion.penalizedTeams.has(idx);
-
       const wrongBtn = document.createElement("button");
       wrongBtn.type = "button";
-      wrongBtn.className = "judge-btn judge-btn--minus";
+      wrongBtn.className = `judge-btn judge-btn--minus${verdict === "wrong" ? " is-selected" : ""}${verdict === "correct" ? " is-muted" : ""}`;
       wrongBtn.textContent = `−${pts}`;
-      wrongBtn.disabled = alreadyPenalized;
-      wrongBtn.addEventListener("click", () => {
-        if (activeQuestion.penalizedTeams.has(idx)) return;
-        activeQuestion.penalizedTeams.add(idx);
-        team.score -= pts;
-        SoundFX.wrong();
-        saveState();
-        renderScoreboard();
-        if (activeQuestion.isDailyDouble) {
-          completeQuestionTile();
-        } else {
-          renderQuestionScoringGrid();
-        }
-      });
+      wrongBtn.title = verdict === "wrong" ? "Tühista miinuspunktid" : `Lahuta ${pts} punkti`;
+      wrongBtn.addEventListener("click", () => applyTeamQuestionVerdict(idx, "wrong"));
 
       const correctBtn = document.createElement("button");
       correctBtn.type = "button";
-      correctBtn.className = "judge-btn judge-btn--plus";
+      correctBtn.className = `judge-btn judge-btn--plus${verdict === "correct" ? " is-selected" : ""}${verdict === "wrong" ? " is-muted" : ""}`;
       correctBtn.textContent = `+${pts}`;
-      correctBtn.addEventListener("click", () => {
-        team.score += pts;
-        state.activeTeamIdx = idx;
-        SoundFX.correct();
-        completeQuestionTile();
-      });
+      correctBtn.title = verdict === "correct" ? "Tühista plusspunktid" : `Lisa ${pts} punkti`;
+      correctBtn.addEventListener("click", () => applyTeamQuestionVerdict(idx, "correct"));
 
       btns.appendChild(wrongBtn);
       btns.appendChild(correctBtn);
       unit.appendChild(nameEl);
+      unit.appendChild(scoreEl);
       unit.appendChild(btns);
       els.qScoringGrid.appendChild(unit);
     });
@@ -617,6 +639,17 @@
   }
 
   function cancelQuestionTile() {
+    if (activeQuestion) {
+      // Revert any partial verdicts if host cancels without completing the tile
+      const pts = activeQuestion.effectivePoints;
+      state.teams.forEach((team, idx) => {
+        const v = activeQuestion.verdicts[idx];
+        if (v === "correct") team.score -= pts;
+        if (v === "wrong") team.score += pts;
+      });
+      state.activeTeamIdx = activeQuestion.previousActiveTeamIdx;
+      saveState();
+    }
     stopQuestionTimer();
     els.questionModal.hidden = true;
     activeQuestion = null;
@@ -630,13 +663,13 @@
     const wagers = {};
     const judgments = {};
     state.teams.forEach((t, idx) => {
-      wagers[idx] = Math.max(0, Math.min(t.score, Math.floor(t.score / 2)));
+      wagers[idx] = t.score > 0 ? Math.floor(t.score / 2) : 100;
       judgments[idx] = null;
     });
 
     finalStage = {
       step: "wager",
-      freeWager: false,
+      freeWager: true,
       wagers,
       judgments
     };
@@ -1191,7 +1224,10 @@
         if (e.code === "Space" && !activeQuestion.answerShown && document.activeElement?.tagName !== "INPUT") {
           e.preventDefault();
           revealAnswer();
-        } else if (e.key === "Escape" && !activeQuestion.answerShown && activeQuestion.penalizedTeams.size === 0) {
+        } else if (e.key === "Enter" && activeQuestion.answerShown && document.activeElement?.tagName !== "BUTTON") {
+          e.preventDefault();
+          completeQuestionTile();
+        } else if (e.key === "Escape" && !Object.values(activeQuestion.verdicts).some(Boolean)) {
           e.preventDefault();
           cancelQuestionTile();
         }
