@@ -1,0 +1,928 @@
+/* ==========================================================================
+   Kuldvillak · Jõulud
+   Architectural TV studio board — flat surfaces, crisp mullions, zero SaaS chrome
+   ========================================================================== */
+
+:root {
+  --ink: #06080c;
+  --studio-bg: #0b0e14;
+  --surface: #121722;
+  --surface-raised: #181f2e;
+  --line: #232c3f;
+  --line-strong: #36435e;
+
+  --screen-blue: #0b236b;
+  --screen-blue-hover: #112f8c;
+  --screen-header: #081a52;
+  --screen-off: #0b0f18;
+
+  --gold: #eab949;
+  --gold-strong: #f3c862;
+  --crimson: #9e2229;
+  --pine: #1f6b48;
+
+  --text: #f4f3ee;
+  --text-dim: #9aa4b8;
+  --text-faint: #5e687d;
+
+  --font-board: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-clue: 'Libre Baskerville', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--studio-bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   App Layout
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Minimal Header Strip
+   ========================================================================== */
+.top-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.wordmark h1 {
+  font-family: var(--font-board);
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+}
+
+.wordmark-edition {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--crimson);
+  padding: 0.12rem 0.45rem 0.14rem;
+  line-height: 1;
+}
+
+.host-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.nav-stat {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+
+.nav-link {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 0.15rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--line-strong);
+}
+
+.nav-link.is-highlighted {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ==========================================================================
+   Studio Monitor Wall (6x5 Board)
+   ========================================================================== */
+.board-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.board-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+}
+
+.board-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  grid-template-rows: minmax(72px, auto) repeat(5, minmax(64px, 1fr));
+  gap: 5px;
+  background: var(--ink);
+  border: 5px solid var(--ink);
+  min-width: 840px;
+}
+
+.category-cell {
+  background: var(--screen-header);
+  padding: 0.6rem 0.55rem;
+  margin-bottom: 4px; /* Thicker horizontal mullion below category monitors */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.category-title {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+.tile-btn {
+  background: var(--screen-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  transition: background-color 100ms ease;
+  user-select: none;
+}
+
+.tile-btn:hover:not(.is-used) {
+  background: var(--screen-blue-hover);
+}
+
+.tile-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.tile-points {
+  font-family: var(--font-board);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 2.9vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+.tile-btn.is-used {
+  background: var(--screen-off);
+  cursor: default;
+}
+
+/* ==========================================================================
+   Contestant Lecterns (Bottom Scoreboard)
+   ========================================================================== */
+.lecterns-bar {
+  padding-top: 0.1rem;
+}
+
+.lecterns-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 5px;
+  background: var(--ink);
+  border: 4px solid var(--ink);
+}
+
+.lectern {
+  background: var(--surface);
+  border-top: 3px solid transparent;
+  padding: 0.55rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.lectern:hover {
+  background: var(--surface-raised);
+}
+
+.lectern.is-active {
+  border-top-color: var(--gold);
+  background: #161c2a;
+}
+
+.lectern-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lectern.is-active .lectern-name {
+  color: var(--text);
+}
+
+.lectern-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lectern-score {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  min-width: 2.8ch;
+  text-align: right;
+}
+
+.lectern-score.is-negative {
+  color: #e05a60;
+}
+
+.lectern-nudges {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.lectern:hover .lectern-nudges,
+.lectern:focus-within .lectern-nudges {
+  opacity: 1;
+}
+
+.nudge-btn {
+  width: 20px;
+  height: 20px;
+  background: var(--studio-bg);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.nudge-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+/* ==========================================================================
+   Overlays: Studio Clue Monitor & Flat Dialogs
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 7, 11, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+/* Full Blue Clue Monitor (Authentic Kuldvillak question screen) */
+.clue-monitor {
+  width: 100%;
+  max-width: 1040px;
+  min-height: min(560px, 86vh);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--screen-blue);
+  border: 6px solid var(--ink);
+  outline: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.75rem 1.4rem;
+  gap: 1.25rem;
+}
+
+.monitor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 0.75rem;
+}
+
+.monitor-crumb {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crumb-sep {
+  opacity: 0.4;
+}
+
+#q-points {
+  color: var(--gold);
+}
+
+.hobe-label {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  padding: 0.08rem 0.45rem;
+  margin-left: 0.35rem;
+  letter-spacing: 0.08em;
+}
+
+.monitor-top-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.timer-btn {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  padding: 0.1rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.monitor-timer.is-urgent .timer-btn {
+  color: #ff8a8f;
+  border-color: #ff8a8f;
+}
+
+.monitor-close {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.monitor-close:hover {
+  color: #fff;
+}
+
+.monitor-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: 1rem 0.5rem;
+}
+
+.clue-text {
+  font-family: var(--font-clue);
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+  line-height: 1.44;
+  color: #fff;
+  max-width: 30ch;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+.answer-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 1.1rem;
+  max-width: 56ch;
+  width: 100%;
+}
+
+.answer-text {
+  font-family: var(--font-clue);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  color: var(--gold-strong);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.answer-note {
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.45;
+}
+
+/* Wager Stage inside Monitor */
+.wager-kicker {
+  font-family: var(--font-board);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+.wager-lead {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.wager-hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.wager-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.wager-input {
+  width: 140px;
+  text-align: center;
+  font-family: var(--font-board);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Host Scoring Bar at Bottom of Monitor */
+.monitor-scoring {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.scoring-strip {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.score-judge-unit {
+  background: rgba(6, 8, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.35rem 0.45rem 0.35rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.judge-team-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.judge-btns {
+  display: flex;
+  gap: 3px;
+}
+
+.judge-btn {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 0.22rem 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-btn--minus {
+  background: rgba(158, 34, 41, 0.45);
+  color: #ffd7d9;
+  border: 1px solid rgba(255, 160, 165, 0.3);
+}
+
+.judge-btn--minus:hover:not(:disabled) {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.judge-btn--plus {
+  background: var(--pine);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.judge-btn--plus:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+/* ==========================================================================
+   Buttons & Inputs (Crisp, Flat, No Glows)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--gold-strong);
+}
+
+.btn-secondary {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #212a3d;
+}
+
+.btn-reveal {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.6rem 1.35rem;
+  text-transform: uppercase;
+  font-family: var(--font-board);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.btn-reveal:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-quiet {
+  background: rgba(6, 8, 12, 0.45);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.82rem;
+}
+
+.btn-quiet:hover {
+  background: rgba(6, 8, 12, 0.75);
+  color: #fff;
+}
+
+.text-action {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.text-action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.input-field {
+  background: var(--ink);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.65rem;
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 58px;
+}
+
+/* ==========================================================================
+   Settings & Editor Dialogs
+   ========================================================================== */
+.dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dialog--wide {
+  max-width: 920px;
+}
+
+.dialog-head h2 {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.dialog-head--split {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.field-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+}
+
+.teams-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.5rem;
+}
+
+.team-input-row {
+  display: flex;
+  gap: 4px;
+}
+
+.remove-btn {
+  width: 34px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.remove-btn:hover:not(:disabled) {
+  border-color: var(--crimson);
+  color: #ff9da2;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rule-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.rule-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.dialog-foot--split {
+  justify-content: space-between;
+}
+
+.foot-left {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Finaalvillak Sub-views inside Monitor
+   ========================================================================== */
+.final-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 780px;
+}
+
+.final-box {
+  background: rgba(6, 8, 12, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.final-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+
+.standings-table {
+  width: 100%;
+  max-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.standings-table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.standings-table tr.is-first td {
+  color: var(--gold-strong);
+  font-weight: 700;
+}
+
+.standings-table td {
+  padding: 0.65rem 0.5rem;
+  font-size: 1.05rem;
+}
+
+.standings-table td.col-rank {
+  width: 2.5rem;
+  font-family: var(--font-board);
+  opacity: 0.75;
+}
+
+.standings-table td.col-pts {
+  text-align: right;
+  font-family: var(--font-board);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Editor Tabs & Rows
+   ========================================================================== */
+.editor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+}
+
+.editor-tab-btn {
+  padding: 0.38rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.editor-tab-btn.is-selected {
+  background: var(--screen-blue);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.editor-row {
+  background: var(--studio-bg);
+  border: 1px solid var(--line);
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.editor-lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 0.5rem;
+  }
+
+  .clue-monitor {
+    padding: 1rem;
+    min-height: 75vh;
+  }
+
+  .lecterns-track {
+    grid-template-columns: 1fr 1fr;
+  }
+}

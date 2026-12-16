@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jõulukuldvillak</title>
+  <meta
+    name="description"
+    content="Eestikeelne jõuluteemaline Kuldvillak — 6 kategooriat, 30 küsimust ja Finaalvillak."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b2265'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='36' fill='%23e8b949' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="wordmark">
+        <h1>Kuldvillak</h1>
+        <span class="wordmark-edition">Jõulud</span>
+      </div>
+
+      <nav class="host-nav" aria-label="Mängujuhi valikud">
+        <span id="progress-tag" class="nav-stat">0/30</span>
+        <button type="button" id="btn-toggle-sound" class="nav-link" aria-pressed="true">
+          Heli: <span class="sound-state-label">sees</span>
+        </button>
+        <button type="button" id="btn-open-editor" class="nav-link">Küsimused</button>
+        <button type="button" id="btn-open-final" class="nav-link">Finaalvillak</button>
+        <button type="button" id="btn-open-setup" class="nav-link">Seaded</button>
+      </nav>
+    </header>
+
+    <main class="board-wrapper" aria-label="Mängulaud">
+      <div class="board-scroll">
+        <div id="board-grid" class="board-grid"></div>
+      </div>
+    </main>
+
+    <footer class="lecterns-bar" aria-label="Punktiseis">
+      <div id="teams-track" class="lecterns-track"></div>
+    </footer>
+  </div>
+
+  <!-- Seaded / Uus mäng -->
+  <div id="setup-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="setup-title" hidden>
+    <div class="dialog">
+      <div class="dialog-head">
+        <h2 id="setup-title">Mängu seaded</h2>
+      </div>
+
+      <div class="field-block">
+        <div class="field-block-head">
+          <span>Mängijad / võistkonnad</span>
+          <button type="button" id="btn-add-team" class="text-action">+ Lisa</button>
+        </div>
+        <div id="setup-teams-grid" class="teams-setup-grid"></div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-block-head">
+          <span>Reeglid</span>
+        </div>
+        <div class="rules-list">
+          <label class="rule-check" for="opt-daily-double">
+            <input type="checkbox" id="opt-daily-double" checked />
+            <span>Hõbevillak (2 peidetud panustamisruutu laual)</span>
+          </label>
+          <label class="rule-check" for="opt-timer">
+            <input type="checkbox" id="opt-timer" checked />
+            <span>30-sekundiline mõtlemisaeg</span>
+          </label>
+          <label class="rule-check" for="opt-sound">
+            <input type="checkbox" id="opt-sound" checked />
+            <span>Helimärguanded</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" id="btn-resume-game" class="btn btn-secondary" hidden>Jätka praegust</button>
+        <button type="button" id="btn-start-game" class="btn btn-primary">Alusta uut mängu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Küsimuse ekraan -->
+  <div id="question-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="q-category" hidden>
+    <div class="clue-monitor">
+      <div class="monitor-top">
+        <div class="monitor-crumb">
+          <span id="q-category">Kategooria</span>
+          <span class="crumb-sep">/</span>
+          <span id="q-points">100</span>
+          <span id="q-special-badge" class="hobe-label" hidden>Hõbevillak</span>
+        </div>
+
+        <div class="monitor-top-right">
+          <div id="q-timer-control" class="monitor-timer">
+            <button type="button" id="btn-timer-toggle" class="timer-btn" title="Peata või jätka taimerit">
+              <span id="q-timer-readout">30</span>
+            </button>
+          </div>
+          <button type="button" id="btn-cancel-tile" class="monitor-close" title="Sulge ilma mängituks märkimata (Esc)">
+            Sulge
+          </button>
+        </div>
+      </div>
+
+      <!-- Hõbevillaku panustamine -->
+      <div id="q-wager-stage" class="monitor-center" hidden>
+        <div class="wager-kicker">Hõbevillak</div>
+        <p class="wager-lead">
+          Vastab <strong id="q-wager-team-name"></strong>
+        </p>
+        <p id="q-wager-range-hint" class="wager-hint"></p>
+        <div class="wager-row">
+          <input type="number" id="q-wager-input" class="input-field wager-input" min="50" max="500" step="50" value="200" />
+          <button type="button" id="btn-lock-wager" class="btn btn-primary">Ava küsimus</button>
+        </div>
+      </div>
+
+      <!-- Vihje & vastus -->
+      <div id="q-clue-stage" class="monitor-center">
+        <p id="q-clue-text" class="clue-text"></p>
+
+        <button type="button" id="btn-show-answer" class="btn btn-reveal">
+          Näita vastust
+        </button>
+
+        <div id="q-answer-box" class="answer-block" hidden>
+          <div id="q-answer-text" class="answer-text"></div>
+          <div id="q-answer-note" class="answer-note"></div>
+        </div>
+      </div>
+
+      <!-- Punktiarvestuse riba -->
+      <div id="q-scoring-section" class="monitor-scoring" hidden>
+        <div id="q-scoring-grid" class="scoring-strip"></div>
+        <button type="button" id="btn-finish-no-winner" class="btn btn-quiet">
+          Keegi ei vastanud
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finaalvillak -->
+  <div id="final-modal" class="overlay" role="dialog" aria-modal="true" aria-label="Finaalvillak" hidden>
+    <div id="final-modal-body" class="clue-monitor"></div>
+  </div>
+
+  <!-- Küsimuste redaktor -->
+  <div id="editor-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="editor-title" hidden>
+    <div class="dialog dialog--wide">
+      <div class="dialog-head dialog-head--split">
+        <h2 id="editor-title">Küsimused</h2>
+        <button type="button" id="btn-editor-close" class="text-action">Sulge</button>
+      </div>
+
+      <div id="editor-tabs" class="editor-tabs" role="tablist"></div>
+      <div id="editor-content" class="editor-list"></div>
+
+      <div class="dialog-foot dialog-foot--split">
+        <div class="foot-left">
+          <button type="button" id="btn-editor-reset" class="btn btn-secondary">Algseis</button>
+          <button type="button" id="btn-editor-export" class="btn btn-secondary">Laadi alla questions.js</button>
+        </div>
+        <button type="button" id="btn-editor-save" class="btn btn-primary">Salvesta</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
