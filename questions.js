@@ -713,9 +713,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 300,
-            clue: "Seda 21. detsembril tähistatavat rahvakalendri tähtpäeva peeti vanasti jõuluaja alguseks ja suureks suurpuhastuspäevaks, mil viidi salaja naabri ukse taha vanadest riietest ja õlgedest topis.",
+            clue: "Seda 21. detsembril tähistatavat rahvakalendri tähtpäeva peeti vanasti jõuluaja alguseks ja suureks suurpuhastuspäevaks, mil aeti majast välja Tahma-Toomas.",
             answer: "Mis on toomapäev?",
-            note: "Mustust ja laiskust sümboliseerivat topist kutsuti Tahma-Toomaks ning toomapäevast alates lõpetati ketrustööd."
+            note: "Toomapäevast alates ei tohtinud enam ketrustöid teha ning algas pühadeks valmistumine."
           },
           {
             points: 400,
@@ -777,9 +777,9 @@ window.QUESTION_SETS = [
           },
           {
             points: 200,
-            clue: "1984. aastal ilmunud jõuluklassika „Last Christmas“, mille kuulmise vältimisest on detsembris saanud ülemaailmne naljamäng, esitas just see Briti popduo.",
+            clue: "1984. aastal ilmunud jõuluklassika „Last Christmas“, mille vältimise ümber käib detsembris ka „Whamageddoni“ mäng, esitas just see Briti popduo.",
             answer: "Mis on Wham!?",
-            note: "Ansamblisse kuulusid George Michael ja Andrew Ridgeley ning kuulmise vältimise mäng kannab nime Whamageddon."
+            note: "Ansamblisse kuulusid George Michael ja Andrew Ridgeley."
           },
           {
             points: 300,
